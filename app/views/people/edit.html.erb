@@ -1,0 +1,21 @@
+<% content_for :title, "Editar cadastro | Retrato" %>
+
+<main class="page-shell">
+  <header class="topbar">
+    <a class="brand" href="<%= root_path %>">
+      <span class="brand-mark">R</span>
+      <span>retrato<span class="brand-dot">.</span></span>
+    </a>
+    <%= link_to "Voltar para o painel", root_path, class: "text-link" %>
+  </header>
+
+  <section class="panel edit-panel">
+    <div class="panel-heading">
+      <div>
+        <p class="eyebrow">ATUALIZAR CADASTRO</p>
+        <h1>Editar pessoa</h1>
+      </div>
+    </div>
+    <%= render "form", person: @person %>
+  </section>
+</main>

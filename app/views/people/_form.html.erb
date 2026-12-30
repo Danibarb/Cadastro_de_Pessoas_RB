@@ -1,0 +1,43 @@
+<%= form_with model: person, class: "person-form" do |form| %>
+  <% if person.errors.any? %>
+    <div class="form-errors" role="alert">
+      <strong>Não foi possível salvar. Confira os campos:</strong>
+      <ul>
+        <% person.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-grid">
+    <div class="field field-wide">
+      <%= form.label :name, "Nome" %>
+      <%= form.text_field :name, placeholder: "Ex.: Ana Silva", autocomplete: "name", required: true %>
+    </div>
+
+    <div class="field">
+      <%= form.label :sex, "Sexo" %>
+      <%= form.select :sex, Person::GENDERS.map { |label, value| [label, value] }, { prompt: "Selecione" }, required: true %>
+    </div>
+
+    <div class="field">
+      <%= form.label :age, "Idade" %>
+      <%= form.number_field :age, min: 0, step: 1, placeholder: "Ex.: 40", required: true %>
+    </div>
+
+    <div class="field">
+      <%= form.label :country, "País" %>
+      <%= form.text_field :country, placeholder: "Ex.: Brasil", autocomplete: "country-name", required: true %>
+    </div>
+
+    <div class="field">
+      <%= form.label :city, "Cidade" %>
+      <%= form.text_field :city, placeholder: "Ex.: São Paulo", required: true %>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <%= form.submit person.persisted? ? "Salvar alterações" : "Cadastrar pessoa", class: "button button-primary" %>
+  </div>
+<% end %>

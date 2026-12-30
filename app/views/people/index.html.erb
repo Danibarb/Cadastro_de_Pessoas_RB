@@ -1,0 +1,187 @@
+<% content_for :title, "Pessoas | Retrato" %>
+
+<main class="page-shell">
+  <header class="topbar">
+    <a class="brand" href="<%= root_path %>" aria-label="Retrato, página inicial">
+      <span class="brand-mark">R</span>
+      <span>retrato<span class="brand-dot">.</span></span>
+    </a>
+    <span class="topbar-caption">Painel de pessoas</span>
+  </header>
+
+  <section class="intro">
+    <p class="eyebrow">SEU GRUPO, EM NÚMEROS</p>
+    <h1>Conheça as pessoas.</h1>
+    <p class="intro-copy">Cadastre os dados e acompanhe os números do seu grupo em um só lugar.</p>
+  </section>
+
+  <% if notice.present? %>
+    <p class="notice" role="status"><%= notice %></p>
+  <% end %>
+
+  <% women_colors = ["#d76f8a", "#f2dfe5"] %>
+  <% men_colors = ["#567da6", "#dce6f0"] %>
+  <% age_colors = ["#538f74", "#d9a441", "#c87559", "#7c80ad", "#9a71a1", "#b7c3bb"] %>
+  <% city_colors = ["#4b7f9c", "#d09258", "#7b9b5b", "#aa6f77", "#8479a8", "#c2c7c4"] %>
+  <% women_distribution = [["Mulheres", @women_count], ["Demais pessoas", @total_people_count - @women_count]] %>
+  <% men_distribution = [["Homens", @men_count], ["Demais pessoas", @total_people_count - @men_count]] %>
+
+  <section class="overview-grid" aria-label="Resumo das pessoas cadastradas">
+    <article class="overview-card card-women">
+      <header class="overview-card-header">
+        <span class="overview-icon" aria-hidden="true">♀</span>
+        <div>
+          <p class="eyebrow">CADASTROS</p>
+          <h2>Mulheres</h2>
+        </div>
+      </header>
+      <div class="overview-card-content">
+        <div class="pie-chart" role="img" aria-label="<%= @women_percent %>% das pessoas cadastradas são mulheres" style="background: <%= pie_chart_gradient(women_distribution, women_colors) %>;">
+          <span class="pie-chart-center"><%= @women_percent %>%</span>
+        </div>
+        <div class="overview-metric">
+          <strong><%= @women_count %></strong>
+          <span>mulheres</span>
+          <small>de <%= @total_people_count %> pessoas</small>
+        </div>
+      </div>
+    </article>
+
+    <article class="overview-card card-men">
+      <header class="overview-card-header">
+        <span class="overview-icon" aria-hidden="true">♂</span>
+        <div>
+          <p class="eyebrow">CADASTROS</p>
+          <h2>Homens</h2>
+        </div>
+      </header>
+      <div class="overview-card-content">
+        <div class="pie-chart" role="img" aria-label="<%= @men_percent %>% das pessoas cadastradas são homens" style="background: <%= pie_chart_gradient(men_distribution, men_colors) %>;">
+          <span class="pie-chart-center"><%= @men_percent %>%</span>
+        </div>
+        <div class="overview-metric">
+          <strong><%= @men_count %></strong>
+          <span>homens</span>
+          <small>de <%= @total_people_count %> pessoas</small>
+        </div>
+      </div>
+    </article>
+
+    <article class="overview-card card-age">
+      <header class="overview-card-header">
+        <span class="overview-icon" aria-hidden="true">◷</span>
+        <div>
+          <p class="eyebrow">TOP 5 + OUTROS</p>
+          <h2>Idades</h2>
+        </div>
+      </header>
+      <div class="overview-card-content">
+        <div class="pie-chart" role="img" aria-label="Distribuição das <%= @total_people_count %> pessoas por idade" style="background: <%= pie_chart_gradient(@age_chart_data, age_colors) %>;">
+          <span class="pie-chart-center"><%= @total_people_count %></span>
+        </div>
+        <% if @age_chart_data.any? %>
+          <ul class="pie-legend">
+            <% @age_chart_data.each_with_index do |(label, count), index| %>
+              <li>
+                <span class="legend-swatch" style="background-color: <%= age_colors[index] %>;"></span>
+                <span class="legend-label" title="<%= label %>"><%= label %></span>
+                <span class="legend-count"><%= count %></span>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <p class="pie-empty">Sem cadastros</p>
+        <% end %>
+      </div>
+    </article>
+
+    <article class="overview-card card-city">
+      <header class="overview-card-header">
+        <span class="overview-icon" aria-hidden="true">⌖</span>
+        <div>
+          <p class="eyebrow">TOP 5 + OUTROS</p>
+          <h2>Cidades</h2>
+        </div>
+      </header>
+      <div class="overview-card-content">
+        <div class="pie-chart" role="img" aria-label="Distribuição das <%= @total_people_count %> pessoas por cidade" style="background: <%= pie_chart_gradient(@city_chart_data, city_colors) %>;">
+          <span class="pie-chart-center"><%= @total_people_count %></span>
+        </div>
+        <% if @city_chart_data.any? %>
+          <ul class="pie-legend">
+            <% @city_chart_data.each_with_index do |(label, count), index| %>
+              <li>
+                <span class="legend-swatch" style="background-color: <%= city_colors[index] %>;"></span>
+                <span class="legend-label" title="<%= label %>"><%= label %></span>
+                <span class="legend-count"><%= count %></span>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <p class="pie-empty">Sem cadastros</p>
+        <% end %>
+      </div>
+    </article>
+  </section>
+
+  <div class="content-grid">
+    <section class="panel form-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">NOVO CADASTRO</p>
+          <h2>Adicionar pessoa</h2>
+        </div>
+        <span class="panel-number">01</span>
+      </div>
+      <%= render "form", person: @person %>
+    </section>
+
+    <section class="panel people-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">SUA LISTA</p>
+          <h2>Pessoas cadastradas <span class="list-count"><%= @people_count %></span></h2>
+        </div>
+      </div>
+
+      <%= form_with url: root_path, method: :get, class: "people-search-form", role: "search" do %>
+        <%= search_field_tag :search, @search_query, id: "people-search", placeholder: "Buscar pelo nome...", aria: { label: "Buscar pessoa pelo nome" } %>
+        <%= submit_tag "Buscar", class: "button button-primary" %>
+        <%= link_to "Limpar", root_path, class: "text-link search-clear" if @search_query.present? %>
+      <% end %>
+
+      <% if @people.any? %>
+        <div class="people-list">
+          <% @people.each do |person| %>
+            <article class="person-row">
+              <span class="avatar"><%= person.name.first.upcase %></span>
+              <div class="person-info">
+                <strong><%= person.name %></strong>
+                <span><%= Person::GENDERS.key(person.sex) %> · <%= person.age %> anos</span>
+                <span><%= person.city %>, <%= person.country %></span>
+              </div>
+              <div class="person-actions">
+                <%= link_to "Editar", edit_person_path(person), class: "text-link" %>
+                <%= button_to "Excluir", person_path(person), method: :delete, class: "text-link delete-link", form: { data: { turbo_confirm: "Excluir #{person.name}?" } } %>
+              </div>
+            </article>
+          <% end %>
+        </div>
+      <% elsif @search_query.present? %>
+        <div class="empty-state">
+          <span class="empty-icon" aria-hidden="true">⌕</span>
+          <strong>Nenhuma pessoa encontrada.</strong>
+          <p>Não encontramos um cadastro com esse nome.</p>
+        </div>
+      <% else %>
+        <div class="empty-state">
+          <span class="empty-icon" aria-hidden="true">✳</span>
+          <strong>A lista começa com você.</strong>
+          <p>Cadastre a primeira pessoa e os indicadores serão atualizados automaticamente.</p>
+        </div>
+      <% end %>
+    </section>
+  </div>
+
+  <footer class="page-footer">Feito para conhecer melhor o seu grupo.</footer>
+</main>
